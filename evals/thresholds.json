@@ -1,0 +1,11 @@
+{
+  "_source": "docs/ai-tech-spec-v1.1.md §13.4 — preliminary, must be justified before release",
+  "pref_f1": 0.9,
+  "hard_recall": 0.98,
+  "schema_validity": 0.99,
+  "destination_changes": 0,
+  "hard_violations": 0,
+  "feasibility": 0.95,
+  "compromise_human": 4.0,
+  "revision_preservation": 0.95
+}
