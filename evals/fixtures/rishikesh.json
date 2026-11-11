@@ -1,0 +1,265 @@
+{
+  "destination": "Rishikesh",
+  "frozen_at": "2026-11-11T05:25:35.290Z",
+  "prompt_version": "v0.1.0",
+  "git_sha": "9f17524",
+  "models": [
+    "gemini:gemini-3.5-flash"
+  ],
+  "grounded": false,
+  "places": [
+    {
+      "id": "rishikesh-01",
+      "name": "Beatles Ashram (Chaurasi Kutia)",
+      "category": "Heritage Site",
+      "description": "Historic ashram site located in the Swarg Ashram area of Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 120,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "exact official entry ticket prices",
+        "current opening hours",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-02",
+      "name": "Bharat Mandir",
+      "category": "Temple / Heritage Site",
+      "description": "Ancient temple and heritage site situated near Ghat Road in Old Town Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 60,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "museum entry fee details if applicable",
+        "exact daily opening and closing schedules",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-03",
+      "name": "Bungee Jumping",
+      "category": "outdoor and adventure",
+      "description": "Bungee jumping experience located at Mohan Chatti near Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "cost_min",
+        "cost_max",
+        "exact duration in minutes",
+        "coordinates",
+        "operating hours",
+        "transportation fees",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-04",
+      "name": "Kunjapuri Temple Sunrise Trek",
+      "category": "outdoor and adventure",
+      "description": "Trek from Kunjapuri Temple down to Tapovan, Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "cost_min",
+        "cost_max",
+        "exact duration in minutes",
+        "coordinates",
+        "guided trek fees",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-05",
+      "name": "Little Buddha Cafe",
+      "category": "Cafe",
+      "description": "Cafe located on Laxman Jhula Road.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 90,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "cost per person",
+        "menu item pricing",
+        "operating hours",
+        "current operational status",
+        "latitude",
+        "longitude",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-06",
+      "name": "Neelkanth Mahadev Temple",
+      "category": "Temple",
+      "description": "Sacred shrine dedicated to Lord Shiva, located approximately 30 km from Rishikesh town.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 120,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "exact travel time and cost via local taxi",
+        "specific temple opening hours",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-07",
+      "name": "Powered Paragliding / Paramotoring",
+      "category": "outdoor and adventure",
+      "description": "Paramotoring flight experience operating at airfields near Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 3000,
+      "cost_max": 4500,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact duration in minutes",
+        "coordinates",
+        "flight timings",
+        "weight restrictions",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-08",
+      "name": "Rishikund",
+      "category": "Hot Spring",
+      "description": "Sacred thermal pond located near Triveni Ghat in Mayakund.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 45,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact daily opening hours",
+        "water access rules",
+        "water temperature",
+        "latitude",
+        "longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-09",
+      "name": "Tera Manzil Temple (Trimbakeshwar Temple)",
+      "category": "Temple",
+      "description": "Famous multi-story temple structure positioned near Lakshman Jhula in Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 60,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "current structural accessibility and renovation status of Lakshman Jhula area",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-10",
+      "name": "The Beatles Cafe (Cafe 60)",
+      "category": "Cafe",
+      "description": "Cafe located on Paidal Marg near Laxman Jhula.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 90,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "cost per person",
+        "menu item pricing",
+        "operating hours",
+        "current operational status",
+        "latitude",
+        "longitude",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-11",
+      "name": "Triveni Ghat Main Market",
+      "category": "Market",
+      "description": "Local food and spice market located on Triveni Ghat Road.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 90,
+      "cost_min": 0,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "street food pricing",
+        "exact daily opening and closing hours",
+        "latitude",
+        "longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "rishikesh-12",
+      "name": "White Water River Rafting (Shivpuri to Rishikesh)",
+      "category": "outdoor and adventure",
+      "description": "White water rafting along the Ganges River from Shivpuri to Rishikesh.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 1000,
+      "cost_max": 1500,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact duration in minutes",
+        "coordinates",
+        "exact departure schedules",
+        "seasonal operating dates",
+        "verified operator pricing",
+        "duration"
+      ],
+      "sources": []
+    }
+  ]
+}

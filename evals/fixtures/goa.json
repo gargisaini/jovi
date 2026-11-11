@@ -1,0 +1,281 @@
+{
+  "destination": "Goa",
+  "frozen_at": "2026-11-11T05:20:40.925Z",
+  "prompt_version": "v0.1.0",
+  "git_sha": "9f17524",
+  "models": [
+    "gemini:gemini-3.5-flash"
+  ],
+  "grounded": false,
+  "places": [
+    {
+      "id": "goa-01",
+      "name": "Anjuna Flea Market (Wednesdays)",
+      "category": "Markets",
+      "description": "Weekly market held on Wednesdays in Anjuna, North Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 150,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-02",
+      "name": "Baga Beach Water Sports",
+      "category": "Water Sports",
+      "description": "Water sports at Baga Beach including parasailing, jet ski, and banana boat.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "cost_min",
+        "cost_max",
+        "exact activity package pricing per person",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-03",
+      "name": "Basilica of Bom Jesus",
+      "category": "Heritage Site",
+      "description": "Historic 16th-century Portuguese church and UNESCO World Heritage site in Old Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "exact current camera fees",
+        "official guided tour pricing",
+        "museum ticket price",
+        "exact opening hours",
+        "coordinates",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-04",
+      "name": "Cafe Bodega",
+      "category": "Cafes",
+      "description": "Cafe located in Altinho, Panaji, Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_per_person",
+        "opening_hours",
+        "latitude",
+        "longitude",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-05",
+      "name": "Church and Monastery of St. Augustine Ruins",
+      "category": "Heritage Site",
+      "description": "Ruins of a 17th-century Augustinian monastery and church in Old Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "opening hours",
+        "coordinates",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-06",
+      "name": "Dudhsagar Falls Trek",
+      "category": "Treks",
+      "description": "Trekking route through Bhagwan Mahaveer Sanctuary and Mollem National Park to Dudhsagar Falls.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "cost_min",
+        "cost_max",
+        "exact permit fees",
+        "guide charges",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-07",
+      "name": "Fort Aguada",
+      "category": "Heritage Site",
+      "description": "17th-century Portuguese fort and lighthouse overlooking the Arabian Sea in Candolim.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "cost_min",
+        "cost_max",
+        "exact entry fee per person for domestic vs foreign tourists",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-08",
+      "name": "Mapusa Friday Market",
+      "category": "Local Food Markets",
+      "description": "Traditional local market in Mapusa, North Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "vendor prices",
+        "latitude",
+        "longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-09",
+      "name": "Paramotoring / Motorized Paragliding",
+      "category": "Paragliding",
+      "description": "Motorized paragliding at Arambol Beach subject to weather and wind conditions.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "cost_min",
+        "cost_max",
+        "exact operating schedule",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-10",
+      "name": "Pomburpa Spring",
+      "category": "Hot Springs",
+      "description": "Spring located in Pomburpa, North Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_per_person",
+        "opening_hours",
+        "latitude",
+        "longitude",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-11",
+      "name": "Se Cathedral",
+      "category": "Heritage Site",
+      "description": "Large historic church complex located in Old Goa.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "opening hours",
+        "coordinates",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "goa-12",
+      "name": "White Water Rafting (Mhadei River)",
+      "category": "Water Sports",
+      "description": "Seasonal monsoon white water rafting along the Mhadei River in Valpoi.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "latitude",
+        "longitude",
+        "estimated_duration_minutes",
+        "cost_min",
+        "cost_max",
+        "exact operating hours",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    }
+  ]
+}

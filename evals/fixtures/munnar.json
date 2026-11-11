@@ -1,0 +1,249 @@
+{
+  "destination": "Munnar",
+  "frozen_at": "2026-11-11T05:28:35.368Z",
+  "prompt_version": "v0.1.0",
+  "git_sha": "1029551",
+  "models": [
+    "gemini:gemini-3.5-flash"
+  ],
+  "grounded": false,
+  "places": [
+    {
+      "id": "munnar-01",
+      "name": "Chokramudi Peak Trek",
+      "category": "Treks",
+      "description": "Trek up Chokramudi Peak in the Bison Valley region near Munnar.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact duration",
+        "exact cost per person",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-02",
+      "name": "CSI Christ Church",
+      "category": "Heritage Site / Religious Site",
+      "description": "Historic church located in Old Munnar.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_min",
+        "cost_max",
+        "latitude",
+        "longitude",
+        "opening_hours",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-03",
+      "name": "Eravikulam National Park",
+      "category": "Nature Walks",
+      "description": "Protected national park in Kanan Devan Hills featuring nature trails.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "exact entry fee per person",
+        "shuttle bus fee",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-04",
+      "name": "KDHP Tea Museum (Tata Tea Museum)",
+      "category": "Heritage Site / Museum",
+      "description": "Historic tea museum located at Nallathanni Estate, Munnar.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_min",
+        "cost_max",
+        "latitude",
+        "longitude",
+        "opening_hours",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-05",
+      "name": "Lakshmi Hills Trek",
+      "category": "Treks",
+      "description": "Trek through tea plantations and rolling hills in Lakshmi Hills.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact duration",
+        "exact cost per person",
+        "opening hours",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-06",
+      "name": "Meesapulimala Trek",
+      "category": "Treks",
+      "description": "High-altitude trek starting near Rhodo Valley and Silent Valley.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact duration",
+        "exact cost per person",
+        "permit fees",
+        "coordinates",
+        "price",
+        "duration"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-07",
+      "name": "Munnar Town Market",
+      "category": "Local Food & Spice Market",
+      "description": "Local food and spice market located in Munnar Town Center.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 90,
+      "cost_min": 0,
+      "cost_max": 0,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact operating hours",
+        "precise street address/coordinates",
+        "itemized vendor pricing",
+        "exact latitude",
+        "exact longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-08",
+      "name": "Rapsy Restaurant",
+      "category": "Cafe / Local Eatery",
+      "description": "Popular cafe and local eatery situated in Main Bazaar, Munnar Town.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 50,
+      "cost_min": 150,
+      "cost_max": 350,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact menu pricing",
+        "opening hours",
+        "exact coordinates",
+        "exact latitude",
+        "exact longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-09",
+      "name": "Sri Subramanya Swamy Temple",
+      "category": "Temple",
+      "description": "Hindu temple located in Munnar Town.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_min",
+        "cost_max",
+        "latitude",
+        "longitude",
+        "darshan_timings",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-10",
+      "name": "Tea Tales Cafe",
+      "category": "Cafe",
+      "description": "Cafe located in Munnar Town.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": 50,
+      "cost_min": 200,
+      "cost_max": 400,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "exact menu pricing",
+        "opening hours",
+        "exact coordinates",
+        "exact latitude",
+        "exact longitude",
+        "coordinates"
+      ],
+      "sources": []
+    },
+    {
+      "id": "munnar-11",
+      "name": "Top Station Viewpoint",
+      "category": "Viewpoint",
+      "description": "Scenic viewpoint located on the Munnar-Kodaikanal road, approximately 32 km from Munnar town.",
+      "latitude": null,
+      "longitude": null,
+      "estimated_duration_minutes": null,
+      "cost_min": null,
+      "cost_max": null,
+      "verification_status": "unverified",
+      "unknown_fields": [
+        "duration",
+        "cost_min",
+        "cost_max",
+        "latitude",
+        "longitude",
+        "entry_fee",
+        "coordinates",
+        "price"
+      ],
+      "sources": []
+    }
+  ]
+}
