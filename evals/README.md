@@ -44,6 +44,27 @@ GEMINI_REASONING=gemini-3.6-flash npx tsx scripts/eval-judge.mts --run it1-b3
 npx tsx scripts/eval-calibrate.mts --run it1-b3
 ```
 
+## Iteration configuration (fixed for all iterations, so results compare)
+
+Quota is metered per key and per model, so each tier is pinned to its **own** model. That's still one model per tier (a fair comparison) with roughly 3× the daily quota of pinning everything to one model.
+
+| Tier | Model | Tasks |
+|---|---|---|
+| light | `gemini-3.5-flash-lite` | trip + preference extraction, revision |
+| standard | `gemini-3.5-flash` | itinerary generation, B1/B2 naive call, research extraction |
+| reasoning | `gemini-3.6-flash` | reconciliation |
+| judge (separate run) | `gemini-3.7-flash` | LLM-as-judge, a different model from every generator |
+
+```sh
+export GEMINI_LIGHT=gemini-3.5-flash-lite GEMINI_STANDARD=gemini-3.5-flash GEMINI_REASONING=gemini-3.6-flash
+npx tsx scripts/eval.mts --arm B3 --run it1-b3                                   # all 40
+npx tsx scripts/eval.mts --arm B2 --run it1-b2 --cases @evals/golden/screen-v1.txt  # 20-case screen
+npx tsx scripts/eval.mts --arm B1 --run it1-b1 --cases @evals/golden/screen-v1.txt
+GEMINI_REASONING=gemini-3.7-flash npx tsx scripts/eval-judge.mts --run it1-b3
+```
+
+`screen-v1.txt` is a fixed 20-case screening subset (spec §14.3) with 4 straightforward, 3 research, 5 conflict, 4 budget/schedule and 4 adversarial cases. It has no revision cases, because B1 and B2 don't revise. B0 and B3 always run all 40.
+
 ## Decisions and known limits
 
 - **TypeScript, not Python/pytest.** The UX spec suggests pytest; we use `tsx` scripts so evals call the production pipeline directly (UX spec §36: "the production AI pipeline should be callable from automated evaluation scripts").

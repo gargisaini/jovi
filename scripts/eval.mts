@@ -39,7 +39,12 @@ const golden: import("../evals/types").GoldenCase[] = JSON.parse(fs.readFileSync
 const runDir = path.join("evals/runs", values.run);
 fs.mkdirSync(path.join(runDir, "cases"), { recursive: true });
 
-let selected = values.cases ? golden.filter((c) => values.cases!.split(",").includes(c.id)) : golden;
+// --cases a,b  or  --cases @evals/golden/screen-v1.txt (spec §14.3 screening subset)
+const caseArg = values.cases?.startsWith("@") ? fs.readFileSync(values.cases.slice(1), "utf8").trim() : values.cases;
+const wanted = caseArg?.split(",").map((s) => s.trim()).filter(Boolean);
+const unknown = wanted?.filter((id) => !golden.some((c) => c.id === id)) ?? [];
+if (unknown.length) { console.error(`unknown case ids: ${unknown.join(", ")}`); process.exit(1); }
+let selected = wanted ? golden.filter((c) => wanted.includes(c.id)) : golden;
 const todo = new Set(io.resumeList(runDir, selected.map((c) => c.id)));
 selected = selected.filter((c) => todo.has(c.id));
 if (values.limit) selected = selected.slice(0, Number(values.limit));

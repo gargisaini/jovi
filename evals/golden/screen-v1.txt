@@ -1,0 +1,1 @@
+man-01,goa-01,jai-01,ris-01,man-03,goa-03,mun-03,man-04,goa-05,jai-03,jai-04,ris-04,man-06,goa-06,jai-06,ris-06,man-08,goa-08,jai-08,ris-08
