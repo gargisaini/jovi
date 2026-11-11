@@ -11,9 +11,10 @@
     "check:schema": "tsx scripts/check-schema.mts",
     "smoke": "tsx scripts/smoke-gemini.mts",
     "check:research": "tsx scripts/check-research.mts",
-    "check:all": "npm run check && npm run check:schema && npm run check:research && npm run check:keyring && npm run check:store && npm run check:killswitch && npm run check:eval && npm run check:golden",
+    "check:all": "npm run check && npm run check:schema && npm run check:research && npm run check:keyring && npm run check:store && npm run check:killswitch && npm run check:eval && npm run check:golden && npm run check:validate",
     "check:golden": "tsx scripts/check-golden.mts",
     "check:eval": "tsx scripts/check-eval-score.mts",
+    "check:validate": "tsx scripts/check-validate.mts",
     "check:killswitch": "tsx scripts/check-killswitch.mts",
     "check:keyring": "tsx scripts/check-keyring.mts",
     "check:store": "tsx scripts/check-store.mts"

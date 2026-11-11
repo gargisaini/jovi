@@ -15,6 +15,8 @@ export function loadEnv(): void {
   }
   // Evals never write to the app database.
   process.env.ROAMLY_DATA_DIR ??= "evals/.data";
+  // One model per tier: a spent model stops the run (resumable) instead of silently switching.
+  process.env.GEMINI_STRICT_TIERS ??= "true";
 }
 
 export function gitSha(): string {

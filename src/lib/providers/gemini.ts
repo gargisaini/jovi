@@ -106,6 +106,8 @@ export function geminiProvider(model = DEFAULT_GEMINI_MODEL): Provider {
   };
   const chainFor = (tier: Tier = "standard") => {
     const t = GEMINI_TIERS[tier] ?? GEMINI_TIERS.standard;
+    // Evals need one model per tier; a spent tier must stop the run, not switch model.
+    if (process.env.GEMINI_STRICT_TIERS === "true") return t;
     // Every model stays reachable as a last resort, so a spent tier still runs.
     const all = [...new Set([...t, ...GEMINI_TIERS.standard, ...GEMINI_TIERS.light])];
     return all;

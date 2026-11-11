@@ -136,6 +136,10 @@ export function validateItinerary(
 
   let knownMin = 0;
   let knownMax = 0;
+  // Group total: a required stop is paid by everyone, an optional one only by
+  // the members it serves (ris-06: one person's paramotoring is not x4).
+  const groupSize = opts.group_size ?? 1;
+  let groupMax = 0;
   let unpriced = 0;
 
   const servedMembers = new Set<string>();
@@ -200,6 +204,9 @@ export function validateItinerary(
         knownMax += hi;
         dayMin += lo;
         dayMax += hi;
+        const payers = stop.optional && stop.serves_members.length
+          ? Math.min(stop.serves_members.length, groupSize) : groupSize;
+        groupMax += hi * payers;
       } else {
         unpriced += 1;
       }
@@ -268,13 +275,11 @@ export function validateItinerary(
     }
   }
 
-  // Budget is checked against the per-person known maximum times group size.
-  const groupSize = opts.group_size ?? 1;
-  if (opts.budget_total != null && knownMax * groupSize > opts.budget_total) {
+  if (opts.budget_total != null && groupMax > opts.budget_total) {
     issues.push({
       code: "over_budget",
       severity: "blocking",
-      message: `Known costs already reach ${Math.round(knownMax * groupSize)} against a budget of ${opts.budget_total}, and ${unpriced} item(s) still have no price.`,
+      message: `Known costs already reach ${Math.round(groupMax)} against a budget of ${opts.budget_total}, and ${unpriced} item(s) still have no price.`,
     });
     unresolved.push("budget_total");
   }

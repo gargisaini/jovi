@@ -31,7 +31,8 @@ Every arm is scored by the same validator against the **golden** constraints, ne
 # Offline checks (no API key needed)
 npm run check:all
 
-# One arm. Pin ONE model per tier, otherwise model fallback mixes models in one run.
+# One arm. Pin ONE model per tier. Eval scripts set GEMINI_STRICT_TIERS=true, so a spent
+# model stops the run (resume later) instead of falling back to another model.
 GEMINI_LIGHT=gemini-3.5-flash GEMINI_STANDARD=gemini-3.5-flash GEMINI_REASONING=gemini-3.5-flash \
   npx tsx scripts/eval.mts --arm B3 --run it1-b3
 
