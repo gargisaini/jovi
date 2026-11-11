@@ -7,7 +7,9 @@ export type AIErrorKind =
   | "model_refused"
   | "invalid_output"
   | "upstream"
-  | "timeout";
+  | "timeout"
+  /** Spec §19.4 kill switch: ROAMLY_AI_DISABLED=true. */
+  | "disabled";
 
 export class RoamlyAIError extends Error {
   constructor(

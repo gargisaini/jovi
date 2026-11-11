@@ -8,7 +8,8 @@ import { RoamlyAIError } from "./llm";
 export function fail(err: unknown) {
   if (err instanceof RoamlyAIError) {
     const status =
-      err.kind === "no_credentials" ? 503 : err.kind === "rate_limited" ? 429 : 502;
+      err.kind === "no_credentials" || err.kind === "disabled" ? 503
+        : err.kind === "rate_limited" ? 429 : 502;
     return NextResponse.json({ error: { kind: err.kind, message: err.message } }, { status });
   }
   const message = err instanceof Error ? err.message : String(err);

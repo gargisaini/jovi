@@ -23,6 +23,16 @@ function provider(): Provider {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Spec §19.4 kill switch. Read per call so flipping the env var needs no redeploy of code. */
+function assertEnabled() {
+  if (process.env.ROAMLY_AI_DISABLED === "true") {
+    throw new RoamlyAIError(
+      "disabled",
+      "AI planning is temporarily turned off. Your saved trips are unaffected.",
+    );
+  }
+}
+
 /**
  * Free-tier quotas are per-minute as well as per-day, so a transient 429/503
  * is worth retrying. A genuinely exhausted daily quota fails fast after these
@@ -96,6 +106,7 @@ export async function callStructured<S extends z.ZodType>(opts: {
   /** Overrides the registry's token budget for this call only. */
   maxTokens?: number;
 }): Promise<z.infer<S>> {
+  assertEnabled();
   const spec = TASKS[opts.task];
   const started = Date.now();
 
@@ -157,6 +168,7 @@ export async function callGrounded(opts: {
   user: string;
   maxTokens?: number;
 }): Promise<GroundedResult> {
+  assertEnabled();
   const spec = TASKS[opts.task];
   const started = Date.now();
   try {
