@@ -14,15 +14,24 @@
 
 export type Purpose = "model" | "grounding";
 
+/**
+ * What a cooldown applies to: a purpose, optionally narrowed to one model
+ * ("model:gemini-3.5-flash"). Quota is metered per key AND per model, so a key
+ * spent on one model must stay usable on the others.
+ */
+export type Scope = Purpose | `${Purpose}:${string}`;
+
 type KeyState = {
   key: string;
   label: string;
-  /** Epoch ms until which this key is considered spent, per purpose. */
-  cooldownUntil: Record<Purpose, number>;
+  /** Epoch ms until which this key is considered spent, per scope. */
+  cooldownUntil: Record<string, number>;
 };
 
 /** A spent daily quota is not worth retrying for a long while. */
 export const DEFAULT_COOLDOWN_MS = 15 * 60 * 1000;
+/** A per-minute limit clears quickly; locking the key for 15 minutes wastes it. */
+export const SHORT_COOLDOWN_MS = 60 * 1000;
 
 export class Keyring {
   private states: KeyState[];
@@ -39,7 +48,7 @@ export class Keyring {
       key,
       // Never log or expose a key; a label is what appears in telemetry.
       label: `key${i + 1}`,
-      cooldownUntil: { model: 0, grounding: 0 },
+      cooldownUntil: {},
     }));
   }
 
@@ -51,22 +60,24 @@ export class Keyring {
    * Keys currently usable for `purpose`, starting after the last one handed
    * out, so load spreads instead of hammering the first key.
    */
-  available(purpose: Purpose): { key: string; label: string }[] {
+  available(scope: Scope): { key: string; label: string }[] {
     const t = this.now();
     const ordered = [
       ...this.states.slice(this.cursor),
       ...this.states.slice(0, this.cursor),
     ];
+    // A purpose-wide cooldown ("model") still covers every model under it.
+    const parent = scope.split(":")[0];
     return ordered
-      .filter((s) => s.cooldownUntil[purpose] <= t)
+      .filter((s) => (s.cooldownUntil[scope] ?? 0) <= t && (s.cooldownUntil[parent] ?? 0) <= t)
       .map((s) => ({ key: s.key, label: s.label }));
   }
 
-  /** Marks a key as spent for a purpose, so later calls skip it. */
-  markExhausted(key: string, purpose: Purpose): void {
+  /** Marks a key as spent for a scope, so later calls skip it. */
+  markExhausted(key: string, scope: Scope, ms: number = this.cooldownMs): void {
     const s = this.states.find((x) => x.key === key);
     if (!s) return;
-    s.cooldownUntil[purpose] = this.now() + this.cooldownMs;
+    s.cooldownUntil[scope] = this.now() + ms;
     this.cursor = (this.states.indexOf(s) + 1) % this.states.length;
   }
 
@@ -79,10 +90,13 @@ export class Keyring {
   /** Telemetry-safe snapshot. Never includes key material. */
   status(): { label: string; model: boolean; grounding: boolean }[] {
     const t = this.now();
+    // A purpose counts as available while at least one of its scopes is not cooling down.
+    const free = (s: KeyState, p: Purpose) =>
+      !Object.entries(s.cooldownUntil).some(([k, until]) => (k === p || k.startsWith(`${p}:`)) && until > t);
     return this.states.map((s) => ({
       label: s.label,
-      model: s.cooldownUntil.model <= t,
-      grounding: s.cooldownUntil.grounding <= t,
+      model: free(s, "model"),
+      grounding: free(s, "grounding"),
     }));
   }
 }

@@ -75,8 +75,40 @@ console.log("\noverGrid: walks models then gives up");
   try {
     await overGrid(kr, ["m1", "m2", "m3"], "model", async () => { calls++; rateLimit(); });
   } catch (e) { err = e; }
-  ck("a single key stops after its first rate limit", calls === 1, `calls=${calls}`);
+  // Quota is per model AND per key: a key spent on m1 still has m2 and m3.
+  // (This used to assert calls === 1, which encoded a key-wide lockout.)
+  ck("a key spent on one model is still tried on the next", calls === 3, `calls=${calls}`);
   ck("and surfaces rate_limited", err?.kind === "rate_limited", String(err?.kind));
+}
+
+console.log("\noverGrid: cooldown is per (key, model) -- regression");
+{
+  let t = 0;
+  const clock = () => t;
+  const kr = new Keyring(["a"], 15 * 60_000, clock);
+  const daily = () => { throw new Error("429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier"); };
+  const out = await overGrid(kr, ["m1", "m2"], "model", async (m) => (m === "m1" ? daily() : "ok-from-m2"));
+  ck("a key spent on m1 answers on m2", out.result === "ok-from-m2" && out.model === "m2", JSON.stringify(out));
+
+  let err: any;
+  try { await overGrid(kr, ["m1"], "model", async () => "never"); } catch (e) { err = e; }
+  ck("the same key stays cooled down for m1", err?.kind === "rate_limited", String(err?.kind));
+  const again = await overGrid(kr, ["m2"], "model", async () => "m2-still-fine");
+  ck("but is not locked out of m2", again.result === "m2-still-fine");
+}
+
+console.log("\noverGrid: per-minute limits cool down briefly, daily ones for long");
+{
+  let t = 0;
+  const clock = () => t;
+  const kr = new Keyring(["a"], 15 * 60_000, clock);
+  const perMinute = () => { throw new Error("429 RESOURCE_EXHAUSTED GenerateRequestsPerMinutePerProjectPerModel-FreeTier"); };
+  const daily = () => { throw new Error("429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier"); };
+  try { await overGrid(kr, ["m1"], "model", async () => perMinute()); } catch { /* expected */ }
+  try { await overGrid(kr, ["m2"], "model", async () => daily()); } catch { /* expected */ }
+  t = 61_000;
+  ck("a per-minute limit is retried after a minute", kr.available("model:m1").length === 1);
+  ck("a daily limit is not", kr.available("model:m2").length === 0);
 }
 
 console.log("\noverGrid: succeeds on a later key");

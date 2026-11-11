@@ -3,7 +3,7 @@ import type { z } from "zod";
 import { RoamlyAIError, type Provider, type GroundedResult, type StructuredResult } from "./types";
 import { zodToGemini } from "./schema";
 import type { Tier } from "../tasks";
-import { Keyring, keysFromEnv, type Purpose } from "./keyring";
+import { Keyring, keysFromEnv, SHORT_COOLDOWN_MS, type Purpose } from "./keyring";
 
 /**
  * Free-tier quota is metered PER MODEL, not per account. When one model's daily
@@ -57,8 +57,10 @@ export async function overGrid<T>(
   let last: unknown;
   let attempted = false;
   for (const model of chain) {
-    const keys = keyring.available(purpose);
-    if (keys.length === 0) break;
+    // Cooldowns are per (key, model): a key spent on one model still serves the next.
+    const scope = `${purpose}:${model}` as const;
+    const keys = keyring.available(scope);
+    if (keys.length === 0) continue;
     attempted = true;
     for (const { key, label } of keys) {
       try {
@@ -69,8 +71,10 @@ export async function overGrid<T>(
         last = err;
         const e = err instanceof RoamlyAIError ? err : classify(err);
         if (e.kind !== "rate_limited") throw e;
-        // This account is spent for this purpose; try the next account.
-        keyring.markExhausted(key, purpose);
+        // Google names the quota it hit. A per-minute limit clears in seconds;
+        // only a daily one is worth the long cooldown.
+        const daily = /PerDay/i.test(err instanceof Error ? err.message : String(err));
+        keyring.markExhausted(key, scope, daily ? undefined : SHORT_COOLDOWN_MS);
       }
     }
   }
