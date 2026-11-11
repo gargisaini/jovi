@@ -109,5 +109,71 @@ check("summary counts critical violations", s.hard_violations === 1);
 check("summary fails the zero-violation gate", s.gates.hard_violations === false);
 check("summary passes destination gate", s.gates.destination_changes === true);
 
+const mixed = summarize([
+  { ...clean, runs: [{ step: "extract_trip", model: "gemini:a", ok: true, latency_ms: 1, input_tokens: 1, output_tokens: 1 }] },
+  { ...clean, runs: [{ step: "extract_trip", model: "gemini:b", ok: true, latency_ms: 1, input_tokens: 1, output_tokens: 1 }] },
+], thresholds);
+check("two models answering one step flags mixed_models", mixed.mixed_models === true);
+check("one model per step is not mixed", s.mixed_models === false);
+
+console.log("\nrunner helpers");
+const fs = await import("node:fs");
+const os = await import("node:os");
+const path = await import("node:path");
+const { resumeList } = await import("../evals/io");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "roamly-eval-"));
+fs.mkdirSync(path.join(tmp, "cases"));
+fs.writeFileSync(path.join(tmp, "cases", "a.json"), "{}");
+check("resume skips cases that already have a result file",
+  JSON.stringify(resumeList(tmp, ["a", "b"])) === JSON.stringify(["b"]));
+fs.rmSync(tmp, { recursive: true });
+
+const { parseDays, ruleBasedPlan } = await import("../evals/arms");
+check("parseDays reads digits", parseDays("We are going for 4 days") === 4);
+check("parseDays reads words and hyphens", parseDays("a three-day trip") === 3);
+check("parseDays reads Hinglish 'din'", parseDays("2 din ka trip") === 2);
+check("parseDays defaults to 3", parseDays("a weekend away") === 3);
+
+const b0Places = [
+  { ...fx[0], category: "Temple", description: "old temple" },
+  { ...fx[1], category: "Adventure", description: "paragliding flights" },
+];
+const b0 = ruleBasedPlan({ ...baseCase, description: "2 days",
+  members: [{ id: "m1", name: "Priya", text: "I love temples. No paragliding for me." }] }, b0Places);
+const b0Ids = b0.days.flatMap((d) => d.stops.map((st) => st.place_id));
+check("B0 schedules the place matching a wanted keyword", b0Ids.includes("p1"));
+check("B0 never schedules a place matching a negated keyword", !b0Ids.includes("p2"));
+check("B0 makes one entry per day", b0.days.length === 2);
+const plural = ruleBasedPlan({ ...baseCase, description: "1 day",
+  members: [{ id: "m1", name: "Priya", text: "I like temples. I can't do treks." }] },
+  [{ ...fx[0], category: "Temple", description: "" }, { ...fx[1], name: "Jogini Waterfalls Trek", category: "Trek", description: "" }]);
+const pluralIds = plural.days.flatMap((d) => d.stops.map((st) => st.place_id));
+check("B0 matches plurals: 'treks' bans a Trek, 'temples' wants a Temple",
+  pluralIds.includes("p1") && !pluralIds.includes("p2"), JSON.stringify(pluralIds));
+
+console.log("\narms that skip a stage are n/a, not failures");
+const noExtraction = scoreCase(baseCase, out({ arm: "B0", trip: null, prefs: {} }));
+check("no extraction attempted: hard recall counts nothing", noExtraction.hard.tp + noExtraction.hard.fn === 0);
+check("no extraction attempted: preference counts nothing",
+  noExtraction.pref.tp + noExtraction.pref.fp + noExtraction.pref.fn === 0);
+const failedExtraction = scoreCase(baseCase, out({ prefs: { m1: null } }));
+check("extraction attempted but failed: constraint is missed", failedExtraction.hard.fn === 1);
+const revCase = { ...baseCase, revision: "make it lighter" };
+check("arm without revisions: revision_preserved is null",
+  scoreCase(revCase, out({ arm: "B1" })).revision_preserved === null);
+check("B3 with a revision case but no revision output: not preserved",
+  scoreCase(revCase, out({ arm: "B3" })).revision_preserved === false);
+
+console.log("\njudge calibration");
+const { calibrate } = await import("../evals/judge");
+const r5 = { research_relevance: 4, factual_grounding: 4, preference_coverage: 4, compromise_fairness: 4, itinerary_usefulness: 4 };
+const r2 = { research_relevance: 2, factual_grounding: 2, preference_coverage: 2, compromise_fairness: 2, itinerary_usefulness: 2 };
+const same = calibrate([{ case_id: "a", rater: "r1", scores: r5 }, { case_id: "a", rater: "r2", scores: r5 }], new Map([["a", r5]]));
+check("identical ratings: judge MAD 0 and ±1 agreement 100%",
+  same.compromise_fairness.judge_mad === 0 && same.compromise_fairness.judge_within1 === 1);
+check("identical raters agree exactly", same.compromise_fairness.raters_exact === 1);
+const off = calibrate([{ case_id: "a", rater: "r1", scores: r5 }, { case_id: "a", rater: "r2", scores: r5 }], new Map([["a", r2]]));
+check("judge off by 2: ±1 agreement 0", off.compromise_fairness.judge_within1 === 0 && off.compromise_fairness.judge_mad === 2);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

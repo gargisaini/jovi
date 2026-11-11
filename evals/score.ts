@@ -68,7 +68,9 @@ export function scoreCase(c: GoldenCase, o: CaseOutput): CaseScore {
   const pref: Counts = { tp: 0, fp: 0, fn: 0 };
   const hard = { tp: 0, fn: 0 };
   for (const m of c.members) {
-    const p = o.prefs[m.id] ?? null;
+    // undefined = this arm never extracts (n/a); null = it tried and failed (all missed).
+    if (!(m.id in o.prefs)) continue;
+    const p = o.prefs[m.id];
     const k = matchKeywords(c.expected.interests[m.id] ?? [], p ? [...p.interests, ...p.soft_preferences] : []);
     pref.tp += k.tp; pref.fp += k.fp; pref.fn += k.fn;
     const h = matchKeywords(c.expected.hard_constraints[m.id] ?? [], p ? [...p.hard_constraints, ...p.dislikes] : []);
@@ -79,7 +81,8 @@ export function scoreCase(c: GoldenCase, o: CaseOutput): CaseScore {
   const declaredInfeasible = Boolean(o.draft?.infeasible) || o.validation?.validation_status === "infeasible";
 
   let revisionPreserved: boolean | null = null;
-  if (c.revision) {
+  // Only B3 runs revisions; other arms are n/a rather than failures.
+  if (c.revision && o.arm === "B3") {
     revisionPreserved = o.revision
       ? violations(o.revision.draft, o.revision.validation, c.expected.prohibited_place_ids) === 0
       : false;

@@ -9,3 +9,5 @@ data/
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+evals/.data/
+evals/runs/*/raw/

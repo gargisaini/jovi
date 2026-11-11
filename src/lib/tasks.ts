@@ -71,6 +71,20 @@ export const TASKS = {
     escalateTo: "standard",
     rationale: "Often a narrow extraction task (§5.1).",
   },
+  naive_itinerary: {
+    tier: "standard",
+    maxTokens: 12000,
+    lowVariability: false,
+    escalateTo: null,
+    rationale: "B1/B2 eval baselines: direct LLM generation (UX spec §36). Never used by the app.",
+  },
+  judge: {
+    tier: "reasoning",
+    maxTokens: 2000,
+    lowVariability: true,
+    escalateTo: null,
+    rationale: "LLM-as-judge (§5.1, §13.3). Run pinned to a different model than the one graded.",
+  },
 } as const satisfies Record<string, TaskSpec>;
 
 export type TaskName = keyof typeof TASKS;
