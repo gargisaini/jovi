@@ -128,6 +128,13 @@ check("resume skips cases that already have a result file",
   JSON.stringify(resumeList(tmp, ["a", "b"])) === JSON.stringify(["b"]));
 fs.rmSync(tmp, { recursive: true });
 
+const { infraFailure } = await import("../evals/io");
+check("a quota error is an infrastructure failure, not a model result",
+  infraFailure(out({ errors: [{ stage: "generate_itinerary", kind: "rate_limited", message: "429" }] })) === "rate_limited");
+check("invalid_output is a model result and gets scored",
+  infraFailure(out({ errors: [{ stage: "extract_trip", kind: "invalid_output", message: "x" }] })) === null);
+check("a clean output is not an infrastructure failure", infraFailure(out()) === null);
+
 const { parseDays, ruleBasedPlan } = await import("../evals/arms");
 check("parseDays reads digits", parseDays("We are going for 4 days") === 4);
 check("parseDays reads words and hyphens", parseDays("a three-day trip") === 3);

@@ -16,7 +16,18 @@ export function resumeList(runDir: string, ids: string[]): string[] {
   return ids.filter((id) => !fs.existsSync(path.join(runDir, "cases", `${id}.json`)));
 }
 
-export type CaseFile = { case: GoldenCase; output: CaseOutput; score: CaseScore; judge?: unknown };
+/**
+ * Errors that say nothing about the model (quota, outage, missing key, kill
+ * switch). A case that hit one is not a result: it must not be saved, or the
+ * resume would skip it and the score would blame the model for our quota.
+ * invalid_output and model_refused ARE model behaviour and get scored.
+ */
+const INFRA = new Set(["rate_limited", "upstream", "timeout", "no_credentials", "disabled", "server"]);
+export function infraFailure(o: CaseOutput): string | null {
+  return o.errors.find((e) => INFRA.has(e.kind))?.kind ?? null;
+}
+
+export type CaseFile ={ case: GoldenCase; output: CaseOutput; score: CaseScore; judge?: unknown };
 
 export function readCaseFiles(runDir: string): CaseFile[] {
   const dir = path.join(runDir, "cases");

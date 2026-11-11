@@ -17,6 +17,7 @@ const { runArm, FixtureSchema } = await import("../evals/arms");
 const { scoreCase, summarize } = await import("../evals/score");
 const io = await import("../evals/io");
 const { PROMPT_VERSION } = await import("../src/lib/prompts");
+const { store } = await import("../src/lib/store");
 const thresholds = JSON.parse(fs.readFileSync("evals/thresholds.json", "utf8"));
 
 const { values } = parseArgs({
@@ -75,8 +76,16 @@ for (const c of selected) {
   const fx = fixture(c.fixture);
   const tripId = `eval_${values.run}_${c.id}`;
   const t0 = Date.now();
+  // A resumed case reuses its trip id; drop the aborted attempt's telemetry.
+  await store().query("DELETE FROM ai_runs WHERE trip_id = ?", [tripId]);
   const output = await runArm(arm, c, fx, tripId);
   output.runs = await runsFor(tripId);
+  const infra = io.infraFailure(output);
+  if (infra) {
+    // Quota walls hit every later case too: stop, keep the case pending, resume later.
+    console.log(`  ${c.id}  stopped: ${infra} at ${output.errors.map((e) => e.stage).join(", ")} -- not saved; rerun to resume`);
+    break;
+  }
   const score = scoreCase(c, output);
   const file = { case: c, output, score };
   fs.writeFileSync(path.join(runDir, "cases", `${c.id}.json`), JSON.stringify(file, null, 2) + "\n");
