@@ -1,4 +1,4 @@
-import { route } from "../proxy/router";
+import { route } from "../proxy/router.js";
 
 /** Vercel entry. vercel.json rewrites /api/<path> to /api?__path=<path>;
  *  rebuild the original URL so the shared router sees what the dev server sees. */

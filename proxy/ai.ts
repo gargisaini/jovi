@@ -1,5 +1,5 @@
-import { callGemini, parseJsonLoosely, DEFAULT_MODEL } from "./_shared/gemini";
-import { json } from "./_shared/secrets";
+import { callGemini, parseJsonLoosely, DEFAULT_MODEL } from "./_shared/gemini.js";
+import { json } from "./_shared/secrets.js";
 
 /**
  * AI orchestration endpoint.

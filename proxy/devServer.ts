@@ -1,6 +1,6 @@
 import type { Plugin, ViteDevServer } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { route } from "./router";
+import { route } from "./router.js";
 
 /**
  * Mounts the proxy on Vite's dev server at /api/*.

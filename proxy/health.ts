@@ -1,4 +1,4 @@
-import { json } from "./_shared/secrets";
+import { json } from "./_shared/secrets.js";
 
 /** Milestone 0 gate: proves the server can read a secret from its environment
  *  while that secret never reaches the client. Reports only whether the value

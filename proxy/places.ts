@@ -4,10 +4,10 @@ import {
   placesUrl,
   type GeoapifyFeature,
   type GeoapifyResponse,
-} from "./_shared/geoapify";
-import { json } from "./_shared/secrets";
-import { pickBestMatch } from "./_shared/nameMatch";
-import { isSamePlace, limitChains } from "./_shared/placeName";
+} from "./_shared/geoapify.js";
+import { json } from "./_shared/secrets.js";
+import { pickBestMatch } from "./_shared/nameMatch.js";
+import { isSamePlace, limitChains } from "./_shared/placeName.js";
 
 /**
  * Place discovery proxy.

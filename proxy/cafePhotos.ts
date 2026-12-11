@@ -1,6 +1,6 @@
-import { json } from "./_shared/secrets";
-import { nameOverlap, hasDistinctiveMatch } from "./_shared/nameMatch";
-import { metresApart, normaliseName } from "./_shared/placeName";
+import { json } from "./_shared/secrets.js";
+import { nameOverlap, hasDistinctiveMatch } from "./_shared/nameMatch.js";
+import { metresApart, normaliseName } from "./_shared/placeName.js";
 
 interface CommonsImage {
   thumburl?: string;

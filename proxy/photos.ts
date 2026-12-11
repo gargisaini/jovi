@@ -1,5 +1,5 @@
-import { json } from "./_shared/secrets";
-import { nameOverlap, hasDistinctiveMatch } from "./_shared/nameMatch";
+import { json } from "./_shared/secrets.js";
+import { nameOverlap, hasDistinctiveMatch } from "./_shared/nameMatch.js";
 
 /**
  * Photographs of places, from Wikimedia.

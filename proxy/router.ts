@@ -1,8 +1,8 @@
-import { handleGeocode, handlePlaces, handleResolve, handleMatrix } from "./places";
-import { handleAi, type AiRequest } from "./ai";
-import { handleCafePhoto } from "./cafePhotos";
-import { handlePhotos } from "./photos";
-import { json } from "./_shared/secrets";
+import { handleGeocode, handlePlaces, handleResolve, handleMatrix } from "./places.js";
+import { handleAi, type AiRequest } from "./ai.js";
+import { handleCafePhoto } from "./cafePhotos.js";
+import { handlePhotos } from "./photos.js";
+import { json } from "./_shared/secrets.js";
 
 /**
  * One router, two homes.
