@@ -83,10 +83,10 @@ export async function fetchCafePhoto(name: string, lat: number, lon: number, sig
 
 
 const REPRESENTATIVE_CAFES = [
-  { url: "/images/cafe-representative.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Cafe_interior_-_San_Francisco,_CA.jpg", author: "Daderot" },
-  { url: "/images/cafe-representative-2.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Interior_of_Kitchen_Cafe_2025-01-29.jpg", author: "Andy Li" },
-  { url: "/images/cafe-representative-3.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:W00158.jpg", author: "O.Mustafin" },
-  { url: "/images/cafe-representative-4.jpg", sourceUrl: "https://commons.wikimedia.org/wiki/File:Cafe_in_Paris_-_001.jpg", author: "Nicolas Vigier" },
+  { url: `${import.meta.env.BASE_URL}images/cafe-representative.jpg`, sourceUrl: "https://commons.wikimedia.org/wiki/File:Cafe_interior_-_San_Francisco,_CA.jpg", author: "Daderot" },
+  { url: `${import.meta.env.BASE_URL}images/cafe-representative-2.jpg`, sourceUrl: "https://commons.wikimedia.org/wiki/File:Interior_of_Kitchen_Cafe_2025-01-29.jpg", author: "Andy Li" },
+  { url: `${import.meta.env.BASE_URL}images/cafe-representative-3.jpg`, sourceUrl: "https://commons.wikimedia.org/wiki/File:W00158.jpg", author: "O.Mustafin" },
+  { url: `${import.meta.env.BASE_URL}images/cafe-representative-4.jpg`, sourceUrl: "https://commons.wikimedia.org/wiki/File:Cafe_in_Paris_-_001.jpg", author: "Nicolas Vigier" },
 ];
 
 /** A venue keeps the same representative photo across filters and reloads. */

@@ -4,9 +4,9 @@ import { Button, PlaceImage } from "../../components/primitives";
 import "./DashboardHero.css";
 
 const SCENES = [
-  { name: "Spiti Valley", label: "Spiti Valley, Himachal Pradesh", caption: "Find your mountain moment", image: "/images/travel/spiti.jpg", page: "https://commons.wikimedia.org/wiki/File:Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg", author: "Timothy A. Gonsalves" },
-  { name: "Munnar", label: "Munnar, Kerala", caption: "A slower kind of escape", image: "/images/travel/munnar.jpg", page: "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg", author: "Kondephy" },
-  { name: "Palolem Beach", label: "Palolem Beach, Goa", caption: "Let the coast call you", image: "/images/travel/palolem.jpg", page: "https://commons.wikimedia.org/wiki/File:Palolem_Beach,_South_Goa.jpg", author: "iMahesh" },
+  { name: "Spiti Valley", label: "Spiti Valley, Himachal Pradesh", caption: "Find your mountain moment", image: `${import.meta.env.BASE_URL}images/travel/spiti.jpg`, page: "https://commons.wikimedia.org/wiki/File:Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg", author: "Timothy A. Gonsalves" },
+  { name: "Munnar", label: "Munnar, Kerala", caption: "A slower kind of escape", image: `${import.meta.env.BASE_URL}images/travel/munnar.jpg`, page: "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg", author: "Kondephy" },
+  { name: "Palolem Beach", label: "Palolem Beach, Goa", caption: "Let the coast call you", image: `${import.meta.env.BASE_URL}images/travel/palolem.jpg`, page: "https://commons.wikimedia.org/wiki/File:Palolem_Beach,_South_Goa.jpg", author: "iMahesh" },
 ];
 
 export function DashboardHero({ onCreate }: { onCreate: () => void }) {
